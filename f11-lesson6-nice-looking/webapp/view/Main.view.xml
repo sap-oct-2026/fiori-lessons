@@ -1,0 +1,129 @@
+<mvc:View
+    controllerName="f11lesson6nicelooking.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <Page id="mainPage" title="Customer Order Explorer">
+        <content>
+            <VBox id="mainContent" class="sapUiSmallMargin">
+
+                <MessageStrip
+                    id="localDataNotice"
+                    text="This app uses local JSON data; no backend is connected."
+                    type="Information"
+                    showIcon="true"
+                    class="sapUiSmallMarginBottom" />
+
+                <HBox id="tableToolbar" wrap="Wrap" alignItems="Center">
+                    <Label
+                        id="statusFilterLabel"
+                        labelFor="statusFilter"
+                        text="Status"
+                        class="sapUiTinyMarginEnd" />
+                    <Select
+                        id="statusFilter"
+                        selectedKey="All"
+                        change=".onFilterChange"
+                        class="sapUiSmallMarginEnd">
+                        <items>
+                            <core:Item id="filterAll" key="All" text="All" />
+                            <core:Item id="filterOpen" key="Open" text="Open" />
+                            <core:Item id="filterShipped" key="Shipped" text="Shipped" />
+                            <core:Item id="filterDelivered" key="Delivered" text="Delivered" />
+                        </items>
+                    </Select>
+
+                    <Label
+                        id="sortLabel"
+                        labelFor="sortSelect"
+                        text="Sort"
+                        class="sapUiTinyMarginEnd" />
+                    <Select
+                        id="sortSelect"
+                        selectedKey="original"
+                        change=".onSortChange">
+                        <items>
+                            <core:Item id="sortOriginal" key="original" text="Original order" />
+                            <core:Item id="sortCustomer" key="customer" text="Customer A–Z" />
+                            <core:Item id="sortTotal" key="total" text="Highest total first" />
+                        </items>
+                    </Select>
+                </HBox>
+
+                <Table
+                    id="ordersTable"
+                    items="{orders>/orders}"
+                    itemPress=".onOrderPress"
+                    noDataText="No orders match the current filter"
+                    class="sapUiSmallMarginTop">
+                    <columns>
+                        <Column id="orderNumberColumn">
+                            <Text id="orderNumberHeader" text="Order" />
+                        </Column>
+                        <Column id="customerColumn">
+                            <Text id="customerHeader" text="Customer" />
+                        </Column>
+                        <Column
+                            id="statusColumn"
+                            minScreenWidth="Tablet"
+                            demandPopin="true">
+                            <Text id="statusHeader" text="Status" />
+                        </Column>
+                        <Column
+                            id="totalColumn"
+                            hAlign="End"
+                            minScreenWidth="Tablet"
+                            demandPopin="true">
+                            <Text id="totalHeader" text="Total" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem type="Active">
+                            <cells>
+                                <Text text="{orders>orderId}" />
+                                <Text text="{orders>customer}" />
+                                <ObjectStatus text="{orders>status}" />
+                                <ObjectNumber
+                                    number="{orders>total}"
+                                    unit="{orders>currency}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+                <Panel
+                    id="detailsPanel"
+                    headerText="Selected order"
+                    visible="false"
+                    class="sapUiSmallMarginTop">
+                    <content>
+                        <VBox id="detailsBox" class="sapUiSmallMargin">
+                            <Label id="detailCustomerLabel" text="Customer" />
+                            <Text id="detailCustomerText" text="{orders>customer}" />
+
+                            <Label id="detailDeliveryLabel" text="Delivery method" />
+                            <Text id="detailDeliveryText" text="{orders>deliveryMethod}" />
+
+                            <Label id="detailStatusLabel" text="Status" />
+                            <ObjectStatus id="detailStatusValue" text="{orders>status}" />
+
+                            <List
+                                id="orderLinesList"
+                                headerText="Order lines"
+                                items="{orders>lines}">
+                                <items>
+                                    <StandardListItem
+                                        title="{orders>product}"
+                                        description="{orders>quantity}" />
+                                </items>
+                            </List>
+                        </VBox>
+                    </content>
+                </Panel>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

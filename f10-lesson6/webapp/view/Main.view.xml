@@ -1,0 +1,29 @@
+<mvc:View controllerName="f10lesson6.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+
+        <HBox>
+            <Panel>
+                <List items="{/orders}">
+                    <StandardListItem
+                        title="{orderId}"
+                        description="{status}"
+                        type="Active"
+                        press=".onOrderPress" />
+                </List>
+            </Panel>
+            <Panel id="panelDetails" binding="{/orders/0}" visible="false">
+                <VBox>
+                    <Text text="Customer" />
+                    <Text text="{customer}" />
+
+                    <List items="{lines}">
+                        <StandardListItem title="{product}" />
+                    </List>
+                </VBox>
+            </Panel>
+        </HBox>
+
+    </Page>
+</mvc:View>

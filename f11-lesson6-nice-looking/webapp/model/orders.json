@@ -1,0 +1,51 @@
+{
+  "orders": [
+    {
+      "orderId": "SO-1001",
+      "customer": "Atlantic Bikes",
+      "status": "Open",
+      "total": 480,
+      "currency": "EUR",
+      "deliveryMethod": "Courier",
+      "lines": [
+        { "product": "Helmet", "quantity": 4 },
+        { "product": "Bike lock", "quantity": 2 }
+      ]
+    },
+    {
+      "orderId": "SO-1002",
+      "customer": "River Office",
+      "status": "Shipped",
+      "total": 125,
+      "currency": "EUR",
+      "deliveryMethod": "Collection",
+      "lines": [
+        { "product": "Notebook", "quantity": 10 },
+        { "product": "Pen set", "quantity": 5 }
+      ]
+    },
+    {
+      "orderId": "SO-1003",
+      "customer": "Lisbon Studio",
+      "status": "Open",
+      "total": 940,
+      "currency": "EUR",
+      "deliveryMethod": "Courier",
+      "lines": [
+        { "product": "Monitor", "quantity": 2 },
+        { "product": "Keyboard", "quantity": 2 }
+      ]
+    },
+    {
+      "orderId": "SO-1004",
+      "customer": "Northwind Services",
+      "status": "Delivered",
+      "total": 310,
+      "currency": "EUR",
+      "deliveryMethod": "Courier",
+      "lines": [
+        { "product": "Office chair", "quantity": 1 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<mvc:View controllerName="f9binding.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+
+        <!-- <Panel id="panelSchool" binding="{/school}"> -->
+        <!-- Going to bind with JS code instead -->
+        <Panel id="panelSchool">
+
+            <VBox id="vbox1">
+
+                <Text id="textSchoolName" text="{name}" />
+                <Text id="textSchoolAddress" text="{address}" />
+                <Text id="textSchoolEmail" text="{email}" />
+
+            </VBox>
+
+            <List id="listFaculty" items="{faculty}">
+                <StandardListItem id="templateItem" title="{name}" />
+            </List>
+
+        </Panel>
+
+        <Button id="buttonTest" text="This is an example" press=".onButtonTest" />
+    </Page>
+</mvc:View>
