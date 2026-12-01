@@ -1,0 +1,13 @@
+<mvc:View controllerName="f12sorting.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+
+        <Button id="buttonSort" text="Sort By Name" press=".onSort" />
+
+        <List id="listPeople" items="{/people}">
+            <StandardListItem id="liPerson" title="{firstName}" description="{country}" />
+        </List>
+
+    </Page>
+</mvc:View>

@@ -1,0 +1,32 @@
+sap.ui.define([
+    "sap/ui/core/mvc/Controller",
+    "sap/ui/model/json/JSONModel",
+    "sap/m/MessageToast",
+    "sap/ui/model/Sorter"
+], (Controller, JSONModel, MessageToast, Sorter) => {
+    "use strict";
+
+    return Controller.extend("f12sorting.controller.Main", {
+        onInit() {
+            const oModel = new JSONModel();
+            oModel.loadData("/model/data.json");
+
+            this.getView().setModel(oModel);
+        },
+        onSort() {
+            // const oModel = this.getView().getModel();
+
+            // const aPeople = oModel.getProperty("/people");
+            // aPeople.sort((a, b) => {
+            //     return a.firstName > b.firstName;
+            // });
+            // oModel.setProperty("/people", aPeople);
+
+            const oBinding = this.byId("listPeople").getBinding("items");
+            oBinding.sort([
+                new Sorter("country", true),
+                new Sorter("firstName")
+            ]);
+        }
+    });
+});
