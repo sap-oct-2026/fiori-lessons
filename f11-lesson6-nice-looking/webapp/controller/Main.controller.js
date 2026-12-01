@@ -29,6 +29,41 @@ sap.ui.define([
                 model: "orders"
             });
             oDetailsPanel.setVisible(true);
+        },
+
+        onFilterChange: function() {
+            const sStatusKey = this.byId("statusFilter").getSelectedKey();
+            // console.log(sKey);
+
+            const oBinding = this.byId("ordersTable").getBinding("items");
+            if (sStatusKey === "All") {
+                oBinding.filter([]);
+                return;
+            }
+
+            const oFilter = new Filter(
+                "status",
+                FilterOperator.EQ,
+                sStatusKey
+            );
+            oBinding.filter(oFilter);
+        },
+
+        onSortChange: function() {
+
+            const sSortKey = this.byId("sortSelect").getSelectedKey();
+            // console.log(sSortKey);
+
+            const oBinding = this.byId("ordersTable").getBinding("items");
+
+            if (sSortKey === "original") {
+                oBinding.sort(new Sorter("orderId", false));
+            } else if (sSortKey === "customer") {
+                oBinding.sort(new Sorter("customer", false));
+            } else if (sSortKey === "total") {
+                oBinding.sort(new Sorter("total", true));
+            }
+
         }
     });
 });

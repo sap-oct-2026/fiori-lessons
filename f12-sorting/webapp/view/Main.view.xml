@@ -1,13 +1,22 @@
 <mvc:View controllerName="f12sorting.controller.Main"
     xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
     xmlns="sap.m">
     <Page id="page" title="{i18n>title}">
 
-        <Button id="buttonSort" text="Sort By Name" press=".onSort" />
+        <HBox>
+            <Button id="buttonSort" text="Sort By Name" press=".onSort" />
+            <Select id="selectSortSalary" change=".onSelectSort">
+                <core:Item key="asc" text="Salary Ascending" />
+                <core:Item key="desc" text="Salary Descending" />
+            </Select>
+        </HBox>
+        
 
         <List id="listPeople" items="{/people}">
-            <StandardListItem id="liPerson" title="{firstName}" description="{country}" />
+            <StandardListItem id="liPerson" title="{jobTitle}" description="{salary}" />
         </List>
+
 
     </Page>
 </mvc:View>

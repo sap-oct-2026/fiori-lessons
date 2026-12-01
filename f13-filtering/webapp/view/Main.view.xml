@@ -1,0 +1,14 @@
+<mvc:View controllerName="f13filtering.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <Button id="buttonFilter" text="Filter example" press=".onFilter" />
+        <Button id="buttonClearFilter" text="Clear Filter" press=".onClear" />
+
+        <Input id="inputSearch" liveChange=".onSearchChange" />
+
+        <List id="listPeople" items="{/people}">
+            <StandardListItem id="liPerson" title="{firstName}" description="{lastName}" />
+        </List>
+    </Page>
+</mvc:View>

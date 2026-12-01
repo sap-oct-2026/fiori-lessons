@@ -23,10 +23,23 @@ sap.ui.define([
             // oModel.setProperty("/people", aPeople);
 
             const oBinding = this.byId("listPeople").getBinding("items");
-            oBinding.sort([
-                new Sorter("country", true),
-                new Sorter("firstName")
-            ]);
+            oBinding.sort(new Sorter("salary", true));
+            // oBinding.sort([
+            //     new Sorter("country", true),
+            //     new Sorter("firstName")
+            // ]);
+        },
+        onSelectSort() {
+            const oSelect = this.byId("selectSortSalary");
+            const sKey = oSelect.getSelectedKey();
+            
+            let bDescending = false;
+            if (sKey === "desc") {
+                bDescending = true;
+            }
+
+            const oBinding = this.byId("listPeople").getBinding("items");
+            oBinding.sort(new Sorter("salary", bDescending));
         }
     });
 });
