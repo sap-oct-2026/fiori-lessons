@@ -40,6 +40,12 @@ sap.ui.define([
 
             const oBinding = this.byId("listPeople").getBinding("items");
             oBinding.sort(new Sorter("salary", bDescending));
+        },
+        onListItem(oEvent) {
+            const oContext = oEvent.getSource().getBindingContext();
+            const oSelectedPerson = oContext.getObject();
+            
+            MessageToast.show("Hi " + oSelectedPerson.firstName);
         }
     });
 });

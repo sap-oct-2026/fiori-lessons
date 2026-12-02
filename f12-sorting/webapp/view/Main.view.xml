@@ -14,7 +14,13 @@
         
 
         <List id="listPeople" items="{/people}">
-            <StandardListItem id="liPerson" title="{jobTitle}" description="{salary}" />
+            <StandardListItem
+                id="liPerson"
+                title="{jobTitle}"
+                description="{salary}"
+                type="Active"
+                press=".onListItem"
+                />
         </List>
 
 

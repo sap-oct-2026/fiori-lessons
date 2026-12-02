@@ -1,0 +1,19 @@
+<mvc:View
+    controllerName="f16listwithdialog.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form">
+
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <List id="listPresents" items="{/presents}">
+                <StandardListItem
+                    title="{name}"
+                    description="{category}"
+                    icon="sap-icon://gift"
+                    type="Active"
+                    press=".onPresentSelected" />
+            </List>
+        </content>
+    </Page>
+</mvc:View>

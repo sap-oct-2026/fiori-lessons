@@ -11,16 +11,21 @@ sap.ui.define([
 
             this.getView().setModel(oModel);
         },
+       
         onOrderPress(oEvent) {
-            // console.log(oContext);
-            // console.log(oContext.getPath());
-            // console.log(oContext.getObject());
-
+            
             const oContext = oEvent.getSource().getBindingContext();
             const sPath = oContext.getPath();
 
             this.byId("panelDetails").bindElement(sPath);
-            this.byId("panelDetails").setVisible(true);
+
+            // console.log(oContext);
+            // console.log(oContext.getPath());
+            // console.log(oContext.getObject());
+
+
+            
+            // this.byId("panelDetails").setVisible(true);
         }
     });
 });

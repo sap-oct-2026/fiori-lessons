@@ -1,0 +1,68 @@
+
+{
+  "store": "Santa's Christmas Shop",
+  "year": 2026,
+  "currency": "EUR",
+  "presents": [
+    {
+      "id": 1,
+      "name": "LEGO Christmas Village",
+      "category": "Toys",
+      "price": 59.99,
+      "in_stock": true,
+      "age_group": "8-12",
+      "recipient": "Alex",
+      "gift_wrapped": true,
+      "rating": 2.2
+    },
+    {
+      "id": 2,
+      "name": "Wireless Headphones",
+      "category": "Electronics",
+      "price": 89.50,
+      "in_stock": true,
+      "age_group": "Teenager",
+      "recipient": "Sofia",
+      "gift_wrapped": false,
+      "rating": 4.6
+    },
+    {
+      "id": 3,
+      "name": "Chocolate Christmas Hamper",
+      "category": "Food",
+      "price": 24.99,
+      "in_stock": true,
+      "age_group": "Adult",
+      "recipient": "Grandma",
+      "gift_wrapped": true,
+      "rating": 4.9
+    },
+    {
+      "id": 4,
+      "name": "Winter Scarf",
+      "category": "Clothing",
+      "price": 19.95,
+      "in_stock": false,
+      "age_group": "Adult",
+      "recipient": "Dad",
+      "gift_wrapped": true,
+      "rating": 4.3
+    },
+    {
+      "id": 5,
+      "name": "Remote Control Car",
+      "category": "Toys",
+      "price": 34.99,
+      "in_stock": true,
+      "age_group": "6-10",
+      "recipient": "Lucas",
+      "gift_wrapped": false,
+      "rating": 4.5
+    }
+  ],
+  "delivery": {
+    "free_shipping": true,
+    "minimum_order": 50,
+    "estimated_days": 3
+  }
+}

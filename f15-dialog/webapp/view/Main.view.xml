@@ -1,0 +1,23 @@
+<mvc:View controllerName="f15dialog.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        
+        <Button id="buttonOpenDialog" text="Open Dialog" press=".onOpenDialog" />
+
+        <Dialog id="dialog1">
+            <VBox id="vbox1">
+                <Text text="HELLO" />
+                <Text text="GOODBYE" />
+            </VBox>
+
+            <beginButton>
+                <Button text="Save" press=".onSave" />
+            </beginButton>
+
+            <endButton>
+                <Button text="Cancel" press=".onCancel" />
+            </endButton>
+        </Dialog>
+    </Page>
+</mvc:View>

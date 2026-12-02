@@ -4,6 +4,7 @@
     <Page id="page" title="{i18n>title}">
 
         <HBox>
+
             <Panel>
                 <List items="{/orders}">
                     <StandardListItem
@@ -13,7 +14,10 @@
                         press=".onOrderPress" />
                 </List>
             </Panel>
-            <Panel id="panelDetails" binding="{/orders/0}" visible="false">
+            
+            
+            
+            <Panel id="panelDetails" binding="{/orders/0}" visible="true">
                 <VBox>
                     <Text text="Customer" />
                     <Text text="{customer}" />
@@ -23,6 +27,7 @@
                     </List>
                 </VBox>
             </Panel>
+
         </HBox>
 
     </Page>
