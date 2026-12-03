@@ -15,5 +15,11 @@
                     press=".onPresentSelected" />
             </List>
         </content>
+
+        <dependents>
+            <Dialog id="dd2">
+                <Text text="YOYOYO"></Text>
+            </Dialog>
+        </dependents>
     </Page>
 </mvc:View>

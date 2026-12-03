@@ -1,0 +1,62 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="bookingDialog"
+        title="{editor>/dialogTitle}"
+        draggable="true"
+        contentWidth="28rem">
+        <content>
+            <VBox id="bookingDialogContent" class="sapUiSmallMargin">
+                <Label id="bookingTitleLabel" text="Meeting title" labelFor="bookingTitleInput" />
+                <Input
+                    id="bookingTitleInput"
+                    value="{editor>/draft/title}"
+                    valueLiveUpdate="true"
+                    required="true"
+                    placeholder="For example: Team planning" />
+
+                <Label id="bookingRoomLabel" text="Room" labelFor="bookingRoomSelect" />
+                <Select
+                    id="bookingRoomSelect"
+                    width="100%"
+                    selectedKey="{editor>/draft/roomKey}"
+                    items="{/rooms}">
+                    <core:Item key="{key}" text="{name}" />
+                </Select>
+
+                <Label id="bookingAttendeesLabel" text="Attendees" labelFor="bookingAttendeesInput" />
+                <Input
+                    id="bookingAttendeesInput"
+                    type="Number"
+                    value="{editor>/draft/attendees}"
+                    valueLiveUpdate="true" />
+                <Text
+                    id="capacityHintText"
+                    text="The number of attendees cannot exceed the room capacity."
+                    class="sapUiTinyMarginBottom" />
+
+                <Label id="bookingNotesLabel" text="Notes (optional)" labelFor="bookingNotesInput" />
+                <TextArea
+                    id="bookingNotesInput"
+                    rows="2"
+                    value="{editor>/draft/notes}"
+                    valueLiveUpdate="true" />
+            </VBox>
+        </content>
+        <beginButton>
+            <Button
+                id="saveBookingButton"
+                text="Save"
+                type="Emphasized"
+                press=".onSaveBooking" />
+        </beginButton>
+        <endButton>
+            <Button
+                id="cancelBookingButton"
+                text="Cancel"
+                press=".onCancelBooking" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

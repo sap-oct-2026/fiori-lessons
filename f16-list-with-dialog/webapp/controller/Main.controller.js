@@ -40,6 +40,13 @@ sap.ui.define([
 
         onCloseDialog() {
             this.byId("dialogPresentDetails").close();
+        },
+
+        onBB1() {
+
+         
+
+            this.byId("dd2").open();
         }
     });
 });

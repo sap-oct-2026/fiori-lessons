@@ -11,6 +11,7 @@
             resizable="true">
 
             <content>
+                <Button id="bb1" text="OPEN ANOTHER DIALOG" press=".onBB1" />
                 <VBox class="sapUiMediumMargin" gap="1rem" id="vbox1">
 
                     <!-- Present heading -->

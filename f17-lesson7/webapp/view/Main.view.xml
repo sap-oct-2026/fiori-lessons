@@ -1,0 +1,71 @@
+<mvc:View
+    controllerName="f17lesson7.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <Page id="mainPage" title="Meeting Room Booking Desk">
+        <content>
+            <VBox id="pageContent" class="sapUiSmallMargin">
+                <MessageStrip
+                    id="sandboxNotice"
+                    type="Information"
+                    showIcon="true"
+                    showCloseButton="true"
+                    text="Local demo: bookings are reset when the page reloads."
+                    class="sapUiSmallMarginBottom" />
+                
+                <Toolbar id="bookingToolbar">
+                    <Title id="bookingListTitle" text="Room bookings" />
+                    <ToolbarSpacer id="bookingToolbarSpacer" />
+                    <Button
+                        id="newBookingButton"
+                        text="New booking"
+                        type="Emphasized"
+                        press=".onNewBooking" />
+                </Toolbar>
+
+                <Table
+                    id="bookingsTable"
+                    items="{/bookings}"
+                    noDataText="No bookings yet">
+                    <columns>
+                        <Column id="meetingColumn">
+                            <Text id="meetingColumnHeader" text="Meeting" />
+                        </Column>
+                        <Column id="roomColumn" minScreenWidth="Tablet" demandPopin="true">
+                            <Text id="roomColumnHeader" text="Room" />
+                        </Column>
+                        <Column id="attendeesColumn" hAlign="End" minScreenWidth="Tablet" demandPopin="true">
+                            <Text id="attendeesColumnHeader" text="Attendees" />
+                        </Column>
+                        <Column id="actionsColumn" hAlign="End">
+                            <Text id="actionsColumnHeader" text="Actions" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{title}" />
+                                <Text text="{roomName}" />
+                                <Text text="{attendees}" />
+                                <HBox wrap="Wrap" justifyContent="End">
+                                    <Button
+                                        icon="sap-icon://edit"
+                                        text="Edit"
+                                        type="Transparent"
+                                        press=".onEditBooking" />
+                                    <Button
+                                        icon="sap-icon://delete"
+                                        text="Delete"
+                                        type="Transparent"
+                                        press=".onDeleteBooking" />
+                                </HBox>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
