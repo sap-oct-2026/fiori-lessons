@@ -1,0 +1,12 @@
+<mvc:View controllerName="f19fragments.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        
+        <VBox >
+            <core:Fragment fragmentName="f19fragments.fragment.Details" />
+        </VBox>
+
+    </Page>
+</mvc:View>

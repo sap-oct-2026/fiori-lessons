@@ -1,0 +1,26 @@
+<mvc:View controllerName="f20simplenavcontainer.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+
+        <NavContainer id="navcPresents">
+            <Page id="page1">
+                <List id="listSanta" items="{/presents}">
+                    <StandardListItem
+                        id="liPresent"
+                        title="{name}"
+                        description="{category}"
+                        type="Active"
+                        press=".onListItem" />
+                </List>    
+            </Page>
+            <Page id="page2">
+                <Panel id="panelDetail" binding="{/presents/0}" class="sapUiSmallMargin">
+                    <Button text="GO BACK" press=".onBack" />
+                    <Text id="presentName" text="{name}" />
+                </Panel>
+            </Page>
+        </NavContainer>
+
+    </Page>
+</mvc:View>

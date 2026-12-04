@@ -1,0 +1,7 @@
+<mvc:View controllerName="f18programaticallyaddingelements.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <Button text="Click me" press=".onClickMe" />
+    </Page>
+</mvc:View>

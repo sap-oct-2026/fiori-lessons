@@ -1,0 +1,7 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    
+    <Text id="text1" text="HELLO EVERYONE!" />
+    
+</core:FragmentDefinition>
