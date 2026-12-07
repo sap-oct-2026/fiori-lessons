@@ -1,0 +1,18 @@
+<mvc:View controllerName="f22lesson8.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="pageDetail" title="{i18n>title}">
+
+        <Panel id="panelVisit" binding="{/visits/0}">
+            <VBox id="vbox1">
+                <Text id="textId" text="{id}" />
+                <Text id="textCustomer" text="{customer}" />
+                <Text id="textSite" text="{site}" />
+            </VBox>
+            
+        </Panel>
+
+        
+
+    </Page>
+</mvc:View>

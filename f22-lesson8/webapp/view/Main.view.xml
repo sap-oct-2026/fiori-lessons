@@ -1,0 +1,15 @@
+<mvc:View controllerName="f22lesson8.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <List id="listVisits" items="{/visits}">
+            <StandardListItem
+                id="liVisit"
+                title="{id}"
+                description="{site}"
+                type="Active"
+                press=".onListVist"
+            />
+        </List>
+    </Page>
+</mvc:View>

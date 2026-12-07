@@ -1,0 +1,57 @@
+{
+  "visits": [
+    {
+      "id": "V-1001",
+      "customer": "Nordic Foods",
+      "site": "Porto distribution centre",
+      "technician": "Ana Martins",
+      "date": "2026-12-03",
+      "status": "Scheduled",
+      "notes": "Inspect the cooling system before the next delivery.",
+      "tasks": [
+        {
+          "title": "Check compressor",
+          "status": "Open"
+        },
+        {
+          "title": "Record temperatures",
+          "status": "Open"
+        }
+      ]
+    },
+    {
+      "id": "V-1002",
+      "customer": "Atlantic Pharmacy",
+      "site": "Gaia warehouse",
+      "technician": "Bruno Costa",
+      "date": "2026-12-04",
+      "status": "In Progress",
+      "notes": "Replace the faulty door sensor.",
+      "tasks": [
+        {
+          "title": "Test door sensor",
+          "status": "Done"
+        },
+        {
+          "title": "Install new sensor",
+          "status": "Open"
+        }
+      ]
+    },
+    {
+      "id": "V-1003",
+      "customer": "Green Offices",
+      "site": "Matosinhos office",
+      "technician": "Carla Silva",
+      "date": "2026-12-07",
+      "status": "Scheduled",
+      "notes": "Routine maintenance visit.",
+      "tasks": [
+        {
+          "title": "Inspect ventilation",
+          "status": "Open"
+        }
+      ]
+    }
+  ]
+}

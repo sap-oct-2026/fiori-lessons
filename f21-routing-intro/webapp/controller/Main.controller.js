@@ -12,7 +12,7 @@ sap.ui.define([
             
             const router = this.getOwnerComponent().getRouter();
             router.navTo("RouteSettings");
-            
+
         }
     });
 });
