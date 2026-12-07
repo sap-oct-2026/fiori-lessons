@@ -1,0 +1,9 @@
+<mvc:View controllerName="f21routingintro.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+
+        <Button id="buttonSettings" text="Settings" press=".onSettings" />
+
+    </Page>
+</mvc:View>

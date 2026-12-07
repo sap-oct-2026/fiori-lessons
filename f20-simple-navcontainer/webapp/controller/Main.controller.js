@@ -5,7 +5,10 @@ sap.ui.define([
     "use strict";
 
     return Controller.extend("f20simplenavcontainer.controller.Main", {
+
+
         onInit() {
+
 
             const oModel = new JSONModel();
             oModel.loadData("/model/data.json");
@@ -24,6 +27,7 @@ sap.ui.define([
         },
 
         onBack() {
+            // console.log("YO");
             this.byId("navcPresents").back();
         }
     });

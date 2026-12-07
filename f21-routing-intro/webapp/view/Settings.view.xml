@@ -1,0 +1,7 @@
+<mvc:View controllerName="f21routingintro.controller.Settings"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="pageSettings" title="{i18n>title}">
+        <Text text="WELCOME TO THE SETTINGS"></Text>
+    </Page>
+</mvc:View>
