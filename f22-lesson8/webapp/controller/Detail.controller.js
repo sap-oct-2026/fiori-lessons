@@ -15,6 +15,9 @@ sap.ui.define([
            const visitId = oEvent.getParameter("arguments").visitId;
            
             const aVisits = this.getView().getModel().getProperty("/visits");
+
+
+            
             const index = aVisits.findIndex((value) => {
                 return visitId === value.id;
             });

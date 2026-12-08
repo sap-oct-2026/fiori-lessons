@@ -1,0 +1,37 @@
+<mvc:View controllerName="f23lesson8complete.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="pageDetail" title="{i18n>title}">
+         <content>
+            <VBox id="detailContent" class="sapUiSmallMargin">
+
+                <Title id="customerTitle" text="{customer}" level="H3" />
+                <ObjectStatus id="statusDisplay" text="{status}" />
+
+                <Label id="visitIdLabel" text="Visit ID" />
+                <Text id="visitIdText" text="{id}" />
+
+                <Label id="siteLabel" text="Service site" />
+                <Text id="siteText" text="{site}" />
+
+                <Label id="technicianLabel" text="Assigned technician" />
+                <Text id="technicianText" text="{technician}" />
+
+                <Label id="dateLabel" text="Scheduled date" />
+                <Text id="dateText" text="{date}" />
+
+                <Label id="notesLabel" text="Visit notes" />
+                <Text id="notesText" text="{notes}" />
+
+                <List id="tasksList" headerText="Planned tasks" items="{tasks}">
+                    <items>
+                        <StandardListItem
+                            title="{title}"
+                            info="{status}" />
+                    </items>
+                </List>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,33 @@
+<mvc:View controllerName="f23lesson8complete.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="pageMain" title="{i18n>title}">
+         <content>
+            <VBox id="homeContent" class="sapUiSmallMargin">
+
+                <MessageStrip
+                    id="overviewHint"
+                    text="Choose a visit to see its tasks and site details."
+                    type="Information"
+                    showIcon="true"
+                    class="sapUiSmallMarginBottom" />
+
+                <List
+                    id="visitsList"
+                    headerText="Scheduled visits"
+                    items="{/visits}">
+
+                    <items>
+                        <StandardListItem
+                            title="{customer}"
+                            description="{site}"
+                            info="{status}"
+                            type="Navigation"
+                            press=".onOpenVisit" />
+                    </items>
+
+                </List>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
