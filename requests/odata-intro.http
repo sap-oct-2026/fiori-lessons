@@ -1,0 +1,4 @@
+@serviceRoot = https://fiori-training.codingwithhelder.com/odata/v4/travel
+
+### Show the travels with a GET Request here...
+GET {{serviceRoot}}/Travels?$orderby=destination desc&$top=1
