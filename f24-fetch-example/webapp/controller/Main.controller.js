@@ -14,7 +14,10 @@ sap.ui.define([
         },
 
         async onLoadData() {
-            const response = await fetch("https://fiori-training.codingwithhelder.com/odata/v4/travel/Travels");
+            const baseURL = "https://fiori-training.codingwithhelder.com/odata/v4/travel";
+            const url = baseURL + "/Travels?$orderby=destination asc";
+
+            const response = await fetch(url);
             const result = await response.json();
 
             const oModel = this.getView().getModel();

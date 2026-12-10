@@ -1,0 +1,107 @@
+<mvc:View
+    controllerName="f25odataintro.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+
+    <Page id="page" title="Travel Portfolio Monitor">
+        <content>
+            <VBox class="sapUiSmallMargin" width="auto">
+
+                <Title text="Travel search" level="H3" />
+
+                <Toolbar>
+                    <SearchField
+                        id="destinationSearch"
+                        width="16rem"
+                        placeholder="Destination (press Enter)"
+                        search=".onQueryChange" />
+
+                    <Select id="statusSelect" change=".onQueryChange">
+                        <core:Item key="All" text="All statuses" />
+                        <core:Item key="Open" text="Open" />
+                        <core:Item key="Confirmed" text="Confirmed" />
+                        <core:Item key="Cancelled" text="Cancelled" />
+                    </Select>
+
+                    <Select id="sortSelect" change=".onQueryChange">
+                        <core:Item key="travelNumber asc" text="Travel number A–Z" />
+                        <core:Item key="destination asc" text="Destination A–Z" />
+                        <core:Item key="totalPrice desc" text="Price: highest first" />
+                    </Select>
+
+                    <Button text="Reset" press=".onReset" />
+
+                    <Button text="FILTER TEST" press=".onFilterTest" />
+                </Toolbar>
+
+                <Text text="{view>/loadedText}" class="sapUiTinyMarginTopBottom" />
+
+                <List
+                    id="travelList"
+                    headerText="Travels"
+                    noDataText="No matching travels"
+                    growing="true"
+                    growingThreshold="2"
+                    updateFinished=".onListUpdateFinished"
+                    items="{
+                        path: '/Travels',
+                        parameters: {
+                            $select: 'ID,description,destination,status,startDate,endDate,totalPrice,currency',
+                            $expand: 'customer,agency',
+                            $orderby: 'travelNumber asc'
+                        }
+                    }">
+
+                    <StandardListItem
+                        title="{travelNumber}"
+                        description="{destination}"
+                        info="{status}"
+                        type="Active"
+                        press=".onTravelPress" />
+                </List>
+
+                <MessageStrip
+                    text="Choose a travel to see its details."
+                    type="Information"
+                    class="sapUiSmallMarginTop"
+                    visible="{view>/showHint}" />
+
+                <Panel
+                    id="detailPanel"
+                    headerText="Selected travel"
+                    class="sapUiSmallMarginTop"
+                    visible="{view>/hasSelection}">
+                    <content>
+                        <VBox class="sapUiSmallMargin">
+                            <ObjectIdentifier
+                                title="{travelNumber}"
+                                text="{description}" />
+
+                            <Label text="Destination" />
+                            <Text text="{destination}" />
+
+                            <Label text="Travel status" />
+                            <Text text="{status}" />
+
+                            <Label text="Start date" />
+                            <Text text="{startDate}" />
+
+                            <Label text="End date" />
+                            <Text text="{endDate}" />
+
+                            <Label text="Total price" />
+                            <ObjectNumber number="{totalPrice}" unit="{currency}" />
+
+                            <Label text="Customer" />
+                            <Text text="{customer/name}" />
+
+                            <Label text="Agency" />
+                            <Text text="{agency/name}" />
+                        </VBox>
+                    </content>
+                </Panel>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

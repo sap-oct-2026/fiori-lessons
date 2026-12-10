@@ -1,4 +1,24 @@
 @serviceRoot = https://fiori-training.codingwithhelder.com/odata/v4/travel
 
 ### Show the travels with a GET Request here...
-GET {{serviceRoot}}/Travels?$orderby=destination desc&$top=1
+GET {{serviceRoot}}/Travels
+
+### By ID
+GET {{serviceRoot}}/Travels(0174444d-da77-49cf-ac8b-0da5aee13294)
+
+### SORT
+GET {{serviceRoot}}/Travels?$orderby=startDate desc
+
+### ONLY SHOW description and the total price
+GET {{serviceRoot}}/Travels?$select=destination,totalPrice
+
+### expand
+GET {{serviceRoot}}/Travels?$expand=customer($select=name)&$select=destination,totalPrice
+
+### expand3
+GET {{serviceRoot}}/Travels?$expand=customer,agency
+
+
+### expand4
+GET {{serviceRoot}}/Bookings?$expand=travel($expand=customer,agency)
+
