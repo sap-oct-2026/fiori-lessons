@@ -1,0 +1,24 @@
+<mvc:View controllerName="f26localserver.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <Button text="CREATE" press=".onCreateTravel" />
+        <Button text="CREATE WITH FETCH EXAMPLE" press=".onCreateTravelWithFetch" />
+        <List
+            id="listTravels"
+            items="{
+                path:'/Travels',
+                parameters: {
+                    '$orderby': 'travelNumber asc'
+                }
+            }"
+            mode="Delete"
+            delete=".onDeleteTravel"
+            >
+        
+            <StandardListItem id="liTravel" title="{description}" description="{travelNumber}" />
+
+        </List>
+
+    </Page>
+</mvc:View>

@@ -1,0 +1,22 @@
+@serviceRoot = http://localhost:4004/odata/v4/travel
+
+### get all travels
+GET {{serviceRoot}}/Travels?$orderby=travelNumber asc
+
+### get 1 travel by id
+GET {{serviceRoot}}/Travels(488695a9-66f1-4d89-ad37-b2391727b4a1)
+
+### delete 1 travel by id
+DELETE {{serviceRoot}}/Travels(1a734ec6-4575-488f-ab4d-37790c50b7cc)
+
+### add 1 travel
+POST {{serviceRoot}}/Travels
+Content-Type: application/json
+
+{
+    "travelNumber": "MT-0001",
+    "description": "VACATION YO!",
+    "destination": "Sofa",
+    "startDate": "2026-12-24",
+    "endDate": "2026-12-26"
+}

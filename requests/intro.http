@@ -6,3 +6,6 @@ GET https://dummyjson.com/recipes/1
 
 ### Weather
 GET https://api.open-meteo.com/v1/forecast?latitude=41.11&longitude=-8.6&hourly=temperature_2m
+
+###
+GET http://localhost:4004/odata/v4/travel/Customers?$orderby=country desc
